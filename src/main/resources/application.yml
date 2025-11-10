@@ -1,0 +1,52 @@
+management:
+  zipkin:
+    endpoint: http://localhost:9411/api/v2/span
+  tracing:
+    sampling:
+      probability: 1.0
+  endpoints:
+    health:
+      show-details: always
+    web:
+      exposure:
+        include: '*'
+
+spring:
+  datasource:
+    url: 'jdbc:postgresql://localhost:5432/postgres'
+    username: postgres
+    password: postgres
+  jmx:
+    enabled: false
+  ai:
+    chat:
+      observations:
+        log-prompt: true
+        log-completion: true
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        dimensions: 768
+        index-type: hnsw
+    mcp:
+      client:
+        stdio:
+          connections:
+            tavily-search:
+              command: npx
+              args:
+                  - "-y"
+                  - "tavily-mcp@0.2.0"
+              env:
+                TAVILY_API_KEY: ${TAVILY_API_KEY}
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: llama3.1
+          num-ctx: 10000
+      embedding:
+        options:
+          model: granite-embedding:278m
+
+
