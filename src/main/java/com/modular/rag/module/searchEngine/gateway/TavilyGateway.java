@@ -44,7 +44,6 @@ public class TavilyGateway implements DocumentRetriever {
         log.info("Retrieving Tavily Documents from Search Engine with query: {}", query.text());
         TavilyResponseDto response = restClient
                 .post()
-//                .headers(httpHeaders -> httpHeaders.setBearerAuth(System.getenv(API_KEY)))
                 .body(new TavilyRequestDto(query.text(), "advanced", this.maxResults))
                 .retrieve()
                 .body(TavilyResponseDto.class);
